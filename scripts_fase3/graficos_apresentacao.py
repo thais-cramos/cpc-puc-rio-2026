@@ -103,7 +103,8 @@ salva(fig, "e_regime_c2_c5.png")
 # G · composição do corpo docente (painel Inep, 2023: instituição × área do curso)
 pnl = pd.read_csv("resultados_fase3/painel_docentes_regime_2023.csv", sep=";", decimal=",", encoding="utf-8-sig")
 NOMEIES = {"PUC-Rio": "PUC-Rio", "UNISINOS": "Unisinos", "UCDB": "UCDB", "UP": "UP", "UVA": "UVA", "MACKENZIE": "Mackenzie", "PUCPR": "PUCPR",
-           "PUC GOIÁS": "PUC Goiás", "UGB": "UGB", "UNIP": "UNIP", "UNIMAR": "Unimar"}
+           "PUC GOIÁS": "PUC Goiás", "UGB": "UGB", "UNIP": "UNIP", "UNIMAR": "Unimar",
+           "UCS": "UCS", "UNIVALI": "Univali", "UNINASSAU": "UniNassau", "UNIFACISA": "Unifacisa"}
 fig, axs = plt.subplots(1, 3, figsize=(20, 6.6), sharex=True)
 for ax, a in zip(axs, AREAS):
     d = pnl[pnl["Área"] == a].copy()
