@@ -32,29 +32,29 @@ Conceito Preliminar de Curso (CPC) ele se diferencia desses pares?
 
 ## Estrutura do repositório
 
+A raiz tem só o que gera os resultados do artigo; o material das fases 1 e 2 está em `historico/`.
+
 ```
 cpc-puc-rio-2026/
 ├── README.md, requirements.txt
-├── 01_ ... 11_*.ipynb             notebooks do projeto, na ordem de execução (ver abaixo)
-├── historico_preprocessamento_... notebook do pré-processamento que monta a base analítica
-├── dados/                         dados públicos do Inep (CPC 2017, 2019 e 2023 e Censo 2023)
-│   ├── processados/               base analítica (cursos com os 8 indicadores nos 3 ciclos)
-│   └── teste/                     amostras pequenas usadas para testar o código
-├── scripts_fase3/                 scripts da fase 3: k-NN, Random Forest, painel do Inep,
-│                                  simulação da meta, perfis dos grupos, figuras e registro no MLflow
-├── resultados_etapa2/             PLANO DE EXPERIMENTO (planilha Excel, uma linha por execução)
-├── resultados_notebook_05 ... 11/ saídas de cada notebook (tabelas .csv e gráficos .png)
-├── resultados_k/, resultados_estabilidade/, resultados_hierarquico/,
-│   resultados_c8_base2023/, resultados_censo_regime/
-│                                  saídas das análises de K, estabilidade, métodos hierárquicos,
-│                                  cenário C8 (base 2023) e regime no Censo
-├── resultados/, resultados_fase2/ resultados das fases 1 e 2 (inclui a base CPC × Censo 2023)
-├── resultados_fase3/              resultados da fase 3: referências do k-NN, Random Forest,
-│                                  painel do Inep, simulação da meta, perfis dos grupos do C2
-│   └── apresentacao/              gráficos usados na apresentação
-├── diagramas/                     modelos conceituais (UML e BPMN) e figuras do artigo
-├── mlflow_cpc.db                  registro dos experimentos no MLflow (parâmetros e métricas)
-└── mlartifacts/                   artefatos do MLflow (gráficos e modelos salvos)
+├── historico_preprocessamento_e_testes_ate_25_10.ipynb   pré-processamento: monta a base analítica
+├── 09_agrupamento_por_area_MLflow_CPC2023.ipynb           agrupamento das 8 áreas (C1 a C7), escolha do K e do cenário
+├── 10_treino_teste_por_configuracao_CPC2023.ipynb         treino × teste por configuração
+├── 11_referencias_e_regime_3cursos_CPC2023.ipynb          3 áreas: Ward e McQuitty, referências e regime
+├── dados/                       dados públicos do Inep (CPC 2017, 2019 e 2023 e Censo 2023)
+│   └── processados/             base analítica (cursos com os 8 indicadores nos 3 ciclos)
+├── scripts_fase3/               C8, k-NN, Random Forest, painel do Inep, simulação da meta,
+│                                perfis dos grupos, figuras e registro no MLflow
+├── resultados_etapa2/           PLANO DE EXPERIMENTO (planilha Excel, uma linha por execução)
+├── resultados/                  base CPC × Censo 2023 usada pelos notebooks
+├── resultados_notebook_09/      saídas dos notebooks 09 e 10 (métricas por K, escolhas, evolução 2017-2023)
+├── resultados_notebook_11/      saídas do notebook 11
+├── resultados_c8_base2023/      cenário C8 (base 2023 completa)
+├── resultados_fase3/            referências do k-NN, Random Forest, painel do Inep, meta e perfis dos grupos
+│   └── apresentacao/            gráficos da apresentação (alguns também no artigo)
+├── diagramas/                   modelos conceituais (UML e BPMN) e figuras do artigo
+├── mlflow_cpc.db, mlartifacts/  registro dos experimentos no MLflow (parâmetros, métricas e modelos)
+└── historico/                   fases 1 e 2 e versões anteriores (ver historico/LEIA-ME.md)
 ```
 
 ### Plano de experimento
@@ -92,6 +92,7 @@ estão no MLflow.
 4. Conferir os resultados nas pastas `resultados_*`, no plano de experimento e no MLflow (seção abaixo).
 
 As sementes são fixas (42 a 51 nas divisões e 42 nos modelos finais), então os números do artigo se repetem.
+O script do C8, por exemplo, foi rodado de novo numa pasta limpa e gerou arquivos idênticos aos do repositório.
 
 ## Ordem de execução
 
@@ -99,20 +100,16 @@ Notebooks (na raiz):
 
 | Ordem | Arquivo | Conteúdo |
 |---|---|---|
-| 1 | `01_analise_exploratoria.ipynb` | Análise exploratória |
-| 2 | `historico_preprocessamento_e_testes_ate_25_10.ipynb` | Pré-processamento e montagem da base analítica |
-| 3 | `03_diagnostico_experimentos_CPC2023.ipynb` | Plano de experimentação |
-| 4 | `04_influencia_de_k_na_silhueta_CPC2023.ipynb` | Influência de K na silhueta |
-| 5 | `05_roteiro_comparativo_agrupamentos_CPC2023.ipynb`, `05_1_...`, `05_2_...` | Comparação dos cenários e validação |
-| 6 | `06_diagnostico_PUCRio_por_area_CPC2023_REVISADO.ipynb`, `07_sintese_...` | Diagnóstico da PUC-Rio por área |
-| 7 | `08_validacao_externa_e_algoritmos_CPC2023.ipynb` | Outros algoritmos e validação externa |
-| 8 | `09_agrupamento_por_area_MLflow_CPC2023.ipynb` | Agrupamento das 8 áreas com registro no MLflow |
-| 9 | `10_treino_teste_por_configuracao_CPC2023.ipynb` | Treino × teste por configuração |
-| 10 | `11_referencias_e_regime_3cursos_CPC2023.ipynb` | Referências e regime nas 3 áreas |
+| 1 | `historico_preprocessamento_e_testes_ate_25_10.ipynb` | Pré-processamento e montagem da base analítica |
+| 2 | `09_agrupamento_por_area_MLflow_CPC2023.ipynb` | Agrupamento das 8 áreas (C1 a C7, 3 tamanhos de treino, sensibilidade), registro no MLflow |
+| 3 | `10_treino_teste_por_configuracao_CPC2023.ipynb` | Treino × teste por configuração |
+| 4 | `11_referencias_e_regime_3cursos_CPC2023.ipynb` | Ward e McQuitty, referências e regime nas 3 áreas |
 
 Scripts da fase 3 (pasta `scripts_fase3/`, rodar a partir da raiz do repositório):
 
 ```
+python scripts_fase3/c8_base2023.py            # cenário C8: base 2023 completa × base de 3 ciclos
+python scripts_fase3/c8_graficos.py            # gráficos do C8
 python scripts_fase3/knn_referencias.py        # k-NN: referências e estabilidade (MLflow)
 python scripts_fase3/rf_regime_esperado.py     # Random Forest: regime esperado e resíduo (MLflow)
 python scripts_fase3/painel_docentes_regime.py # composição docente do painel do Inep
@@ -126,8 +123,7 @@ python scripts_fase3/figura_evolucao_ciclos.py # evolução 2017-2019-2023 do CP
 
 `perfil_grupos_C2.py` refaz o modelo final do C2 do notebook 09 a partir da base analítica; `figura_evolucao_ciclos.py`
 usa a saída do notebook 09 (`resultados_notebook_09/evolucao_2017_2023.csv`).
-
-O plano experimental, com uma linha por execução, está em `resultados_etapa2/Plano_Experimento_Agrupamento_CPC2023.xlsx`.
+`exporta_repositorio.py` só serve para copiar o projeto para este repositório.
 
 ## MLflow
 
