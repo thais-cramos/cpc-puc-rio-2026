@@ -30,6 +30,69 @@ Conceito Preliminar de Curso (CPC) ele se diferencia desses pares?
 | `scripts_fase3/painel_docentes_regime.py` (valores transcritos) | Painel estatístico do Censo da Educação Superior (Inep), página Docente |
 | `dados/processados/base_analitica_1907_cursos.csv` | Base analítica gerada pelo pré-processamento |
 
+## Estrutura do repositório
+
+```
+cpc-puc-rio-2026/
+├── README.md, requirements.txt
+├── 01_ ... 11_*.ipynb             notebooks do projeto, na ordem de execução (ver abaixo)
+├── historico_preprocessamento_... notebook do pré-processamento que monta a base analítica
+├── dados/                         dados públicos do Inep (CPC 2017, 2019 e 2023 e Censo 2023)
+│   ├── processados/               base analítica (cursos com os 8 indicadores nos 3 ciclos)
+│   └── teste/                     amostras pequenas usadas para testar o código
+├── scripts_fase3/                 scripts da fase 3: k-NN, Random Forest, painel do Inep,
+│                                  simulação da meta, perfis dos grupos, figuras e registro no MLflow
+├── resultados_etapa2/             PLANO DE EXPERIMENTO (planilha Excel, uma linha por execução)
+├── resultados_notebook_05 ... 11/ saídas de cada notebook (tabelas .csv e gráficos .png)
+├── resultados_k/, resultados_estabilidade/, resultados_hierarquico/,
+│   resultados_c8_base2023/, resultados_censo_regime/
+│                                  saídas das análises de K, estabilidade, métodos hierárquicos,
+│                                  cenário C8 (base 2023) e regime no Censo
+├── resultados/, resultados_fase2/ resultados das fases 1 e 2 (inclui a base CPC × Censo 2023)
+├── resultados_fase3/              resultados da fase 3: referências do k-NN, Random Forest,
+│                                  painel do Inep, simulação da meta, perfis dos grupos do C2
+│   └── apresentacao/              gráficos usados na apresentação
+├── diagramas/                     modelos conceituais (UML e BPMN) e figuras do artigo
+├── mlflow_cpc.db                  registro dos experimentos no MLflow (parâmetros e métricas)
+└── mlartifacts/                   artefatos do MLflow (gráficos e modelos salvos)
+```
+
+### Plano de experimento
+
+`resultados_etapa2/Plano_Experimento_Agrupamento_CPC2023.xlsx` documenta todo o experimento:
+
+| Aba | Conteúdo |
+|---|---|
+| Leia-me | Objetivo, estrutura das abas, legenda, cenários, métricas e regra de escolha do K |
+| Pré-processamento | Seleção da base, divisão treino/teste e escalonamento |
+| K-means | Execuções principais: 8 áreas × cenários C1 a C7 × 40%, 70% e 100% do treino, mais a sensibilidade de escalonadores |
+| K-medoids, Ward | Execuções da análise de sensibilidade de algoritmo (C2 e C5) |
+| K-means C8 (base 2023) | Execuções do cenário C8 |
+| Métricas por K | Silhueta, Davies-Bouldin, inércia, ARI, Jaccard e ganho para cada K de 2 a 8 (1.434 configurações) |
+| Robustez e Regime, Hierárquico (artigo), Hierárquico treino-teste | Concordância C2 × C5 e comparação com Ward e McQuitty |
+| Referências e Regime, k-NN e RF treino-teste | Resultados do k-NN e do Random Forest em treino e teste |
+
+Cada execução é repetida em 10 divisões treino/teste (80/20, sementes 42 a 51); as métricas de cada divisão também
+estão no MLflow.
+
+## Como reproduzir
+
+1. Clonar o repositório e instalar as bibliotecas:
+
+   ```
+   git clone https://github.com/thais-cramos/cpc-puc-rio-2026.git
+   cd cpc-puc-rio-2026
+   pip install -r requirements.txt
+   ```
+
+2. Rodar os notebooks na ordem da tabela abaixo (no Jupyter ou no VS Code), a partir da raiz do repositório.
+   Os dados já estão em `dados/`; o notebook de pré-processamento recria a base analítica, e o notebook 09
+   refaz o experimento de agrupamento das 8 áreas (as 10 divisões, os K de 2 a 8 e o registro no MLflow).
+3. Rodar os scripts da fase 3 na ordem indicada abaixo, também a partir da raiz.
+4. Conferir os resultados nas pastas `resultados_*`, no plano de experimento e no MLflow (seção abaixo).
+
+As sementes são fixas (42 a 51 nas divisões e 42 nos modelos finais), então os números do artigo se repetem.
+
 ## Ordem de execução
 
 Notebooks (na raiz):
@@ -57,7 +120,12 @@ python scripts_fase3/numeros_apresentacao.py   # diferenças para os pares, C2 �
 python scripts_fase3/funil_knn.py              # funil do critério do k-NN
 python scripts_fase3/regime_por_curso.py       # planilha do regime por curso
 python scripts_fase3/graficos_apresentacao.py  # gráficos da apresentação
+python scripts_fase3/perfil_grupos_C2.py       # perfil dos 4 grupos do C2 nas 3 áreas (tabela do artigo)
+python scripts_fase3/figura_evolucao_ciclos.py # evolução 2017-2019-2023 do CPC e do regime (figura do artigo)
 ```
+
+`perfil_grupos_C2.py` refaz o modelo final do C2 do notebook 09 a partir da base analítica; `figura_evolucao_ciclos.py`
+usa a saída do notebook 09 (`resultados_notebook_09/evolucao_2017_2023.csv`).
 
 O plano experimental, com uma linha por execução, está em `resultados_etapa2/Plano_Experimento_Agrupamento_CPC2023.xlsx`.
 
