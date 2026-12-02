@@ -7,7 +7,7 @@ from pathlib import Path
 
 ORIGEM = Path(".").resolve()
 DESTINO = Path(sys.argv[1]).resolve()
-FORA_PASTAS = {"artigo", "__pycache__", ".ipynb_checkpoints", ".git"}
+FORA_PASTAS = {"artigo", "entrega_final", "__pycache__", ".ipynb_checkpoints", ".git"}
 FORA_ARQUIVOS = {"experimentos_clustering_por_area.ipynb",
                  "PPT_atualizado_visao_geral.png", "prototipo_treino_teste_Civil.png"}
 FORA_EXT = {".pptx", ".ppt", ".docx", ".doc", ".pdf", ".tmp"}
