@@ -50,7 +50,8 @@ cpc-puc-rio-2026/
 ├── resultados_notebook_09/      saídas dos notebooks 09 e 10 (métricas por K, escolhas, evolução 2017-2023)
 ├── resultados_notebook_11/      saídas do notebook 11
 ├── resultados_c8_base2023/      cenário C8 (base 2023 completa)
-├── resultados_fase3/            referências do k-NN, Random Forest, painel do Inep, meta e perfis dos grupos
+├── resultados_fase3/            referências do k-NN, Random Forest, painel do Inep, meta, perfis dos grupos
+│                                e grupos_C2_3areas.xlsx (quais cursos e instituições estão em cada grupo do C2)
 │   └── apresentacao/            gráficos da apresentação (alguns também no artigo)
 ├── diagramas/                   modelos conceituais (UML e BPMN) e figuras do artigo
 ├── mlflow_cpc.db, mlartifacts/  registro dos experimentos no MLflow (parâmetros, métricas e modelos)
@@ -118,6 +119,7 @@ python scripts_fase3/funil_knn.py              # funil do critério do k-NN
 python scripts_fase3/regime_por_curso.py       # planilha do regime por curso
 python scripts_fase3/graficos_apresentacao.py  # gráficos da apresentação
 python scripts_fase3/perfil_grupos_C2.py       # perfil dos 4 grupos do C2 nas 3 áreas (tabela do artigo)
+python scripts_fase3/grupos_C2_excel.py        # Excel com os cursos e instituições de cada grupo do C2 (3 áreas)
 python scripts_fase3/figura_evolucao_ciclos.py # evolução 2017-2019-2023 do CPC e do regime (figura do artigo)
 ```
 
